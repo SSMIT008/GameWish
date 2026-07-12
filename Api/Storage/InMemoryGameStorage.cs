@@ -3,11 +3,11 @@ using GameWish.Api.ModelDtos;
 
 namespace GameWish.Api.Storage;
 
-public class GameStorage
+public class InMemoryGameStorage : IStorage
 {
     public List<Game> Games { get; set; }
 
-    public GameStorage()
+    public InMemoryGameStorage()
     {
         this.Games = new List<Game>();
     }
@@ -33,13 +33,14 @@ public class GameStorage
                 {
                     game.Description = gameDto.Description;
                 }
-                if (!string.IsNullOrWhiteSpace(gameDto.Genre))
+                if (gameDto.Genre.HasValue)
                 {
-                    game.Genre = gameDto.Genre;
+                    game.Genre = gameDto.Genre.Value;
                 }
-                if (!string.IsNullOrWhiteSpace(gameDto.Platform))
+
+                if (gameDto.Platform.HasValue)
                 {
-                    game.Platform = gameDto.Platform;
+                    game.Platform = gameDto.Platform.Value;
                 }
                 if (!string.IsNullOrWhiteSpace(gameDto.Studio))
                 {

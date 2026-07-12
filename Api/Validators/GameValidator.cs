@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using GameWish.Api.Models;
 using GameWish.Api.ModelDtos;
+using GameWish.Api.Enums;
 
 namespace GameWish.Api.Validators;
 
@@ -14,10 +15,10 @@ public static class GameValidator
         if (string.IsNullOrWhiteSpace(game.Description))
             return new BadRequestObjectResult("Description is required.");
 
-        if (string.IsNullOrWhiteSpace(game.Genre))
+        if (game.Genre == GameGenre.Unknown)
             return new BadRequestObjectResult("Genre is required.");
 
-        if (string.IsNullOrWhiteSpace(game.Platform))
+        if (game.Platform == GamePlatform.Unknown)
             return new BadRequestObjectResult("Platform is required.");
 
         if (string.IsNullOrWhiteSpace(game.Studio))
@@ -41,6 +42,21 @@ public static class GameValidator
         if (releaseDate > today.AddYears(10))
             return new BadRequestObjectResult("Release date is invalid.");
 
+        if (game.Title.Length > 70)
+            return new BadRequestObjectResult("Title cannot exceed 70 characters.");
+
+        if (game.Description.Length > 300)
+            return new BadRequestObjectResult("Description cannot exceed 300 characters.");
+
+        if (game.Studio.Length > 50)
+            return new BadRequestObjectResult("Studio cannot exceed 50 characters.");
+
+        if (game.Publisher.Length > 50)
+            return new BadRequestObjectResult("Publisher cannot exceed 50 characters.");
+
+        if (game.Price > 999.99m)
+            return new BadRequestObjectResult("Price cannot exceed 999.99.");
+
         return null;
     }
 
@@ -52,11 +68,15 @@ public static class GameValidator
         if (gameDto.Description != null && string.IsNullOrWhiteSpace(gameDto.Description))
             return new BadRequestObjectResult("Description cannot be empty.");
 
-        if (gameDto.Genre != null && string.IsNullOrWhiteSpace(gameDto.Genre))
-            return new BadRequestObjectResult("Genre cannot be empty.");
+        if (gameDto.Genre.HasValue && (!Enum.IsDefined(gameDto.Genre.Value) || gameDto.Genre.Value == GameGenre.Unknown))
+        {
+            return new BadRequestObjectResult("Genre is invalid.");
+        }
 
-        if (gameDto.Platform != null && string.IsNullOrWhiteSpace(gameDto.Platform))
-            return new BadRequestObjectResult("Platform cannot be empty.");
+        if (gameDto.Platform.HasValue && (!Enum.IsDefined(gameDto.Platform.Value) || gameDto.Platform.Value == GamePlatform.Unknown))
+        {
+            return new BadRequestObjectResult("Platform is invalid.");
+        }
 
         if (gameDto.Studio != null && string.IsNullOrWhiteSpace(gameDto.Studio))
             return new BadRequestObjectResult("Studio cannot be empty.");
@@ -82,6 +102,21 @@ public static class GameValidator
                 return new BadRequestObjectResult("Release date is invalid.");
         }
 
+        if (gameDto.Title?.Length > 70)
+            return new BadRequestObjectResult("Title cannot exceed 70 characters.");
+
+        if (gameDto.Description?.Length > 300)
+            return new BadRequestObjectResult("Description cannot exceed 300 characters.");
+
+        if (gameDto.Studio?.Length > 50)
+            return new BadRequestObjectResult("Studio cannot exceed 50 characters.");
+
+        if (gameDto.Publisher?.Length > 50)
+            return new BadRequestObjectResult("Publisher cannot exceed 50 characters.");
+
+        if (gameDto.Price.HasValue && gameDto.Price.Value > 999.99m)
+            return new BadRequestObjectResult("Price cannot exceed 999.99.");
+
         return null;
     }
 
@@ -89,8 +124,6 @@ public static class GameValidator
     {
         game.Title = game.Title.Trim();
         game.Description = game.Description.Trim();
-        game.Genre = game.Genre.Trim();
-        game.Platform = game.Platform.Trim();
         game.Studio = game.Studio.Trim();
         game.Publisher = game.Publisher.Trim();
     }
@@ -99,8 +132,6 @@ public static class GameValidator
     {
         gameDto.Title = gameDto.Title?.Trim();
         gameDto.Description = gameDto.Description?.Trim();
-        gameDto.Genre = gameDto.Genre?.Trim();
-        gameDto.Platform = gameDto.Platform?.Trim();
         gameDto.Studio = gameDto.Studio?.Trim();
         gameDto.Publisher = gameDto.Publisher?.Trim();
     }

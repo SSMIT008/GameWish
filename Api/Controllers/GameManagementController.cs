@@ -9,9 +9,9 @@ namespace GameWish.Api.Controllers;
 
 public class GameManagementController : BaseController
 {
-    private readonly GameStorage gameStorage;
+    private readonly IStorage gameStorage;
 
-    public GameManagementController(GameStorage storage)
+    public GameManagementController(IStorage storage)
     {
         gameStorage = storage;
     }
@@ -19,13 +19,13 @@ public class GameManagementController : BaseController
     [HttpPost("games")]
     [ProducesResponseType(typeof(Game), StatusCodes.Status201Created)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
-    public IActionResult AddGame([FromBody] Game game)
+    public IActionResult AddGame([FromBody] CreateGameDto dto)
     {
+        var game = new Game(dto);
+        GameValidator.TrimGame(game);
         IActionResult? validationResult = GameValidator.ValidateNewGame(game);
         if (validationResult != null)
             return validationResult;
-        GameValidator.TrimGame(game);
-
         gameStorage.Add(game);
         return ApiResponseHelper.GameCreated(game);
     }
@@ -36,6 +36,7 @@ public class GameManagementController : BaseController
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public IActionResult UpdateGame(Guid id, [FromBody] UpdateGameDto gameDto)
     {
+        GameValidator.TrimGameUpdate(gameDto);
         IActionResult? validationResult = GameValidator.ValidateGameId(id);
         if (validationResult != null)
             return validationResult;
