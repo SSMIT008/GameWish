@@ -1,66 +1,89 @@
-import axios from 'axios';
-import React, { useState, useEffect } from "react";
+import axios from "axios";
+import React, { useEffect, useState, useCallback } from "react";
+import { Link, Route, Routes, useLocation } from "react-router-dom";
+import "./Styles/App.css";
 import TableGames from "./layout/TableGames/TableGames";
-import FormGame from "./layout/FormGame/FormGame";
+import GameDetails from "./layout/GameDetails/GameDetails";
+import Pagination from "./layout/Pagination/Pagination";
+import AppendGame from "./layout/FormGame/AppendGame";
+import Footer from "./layout/Footer/Footer";
+import HologramPyramid from "./layout/HologramPyramid/HologramPyramid";
 
 const baseApiUrl = process.env.REACT_APP_API_URL;
-const url = `${baseApiUrl}/games`;
 
 const App = () => {
   const [games, setGames] = useState([]);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [totalPages, setTotalPages] = useState(0);
+  const [pageSize] = useState(5);
+  const location = useLocation();
+  const loadGames = useCallback(async () => {
+    try {
+      const url = `${baseApiUrl}/games/page?pageNumber=${currentPage}&pageSize=${pageSize}`;
+      const response = await axios.get(url);
+      const totalPageCount = Math.ceil(response.data.totalCount / pageSize);
+      setTotalPages(totalPageCount);
+
+      if (totalPageCount === 0) {
+        setCurrentPage(1);
+        setGames([]);
+        return;
+      }
+
+      if (currentPage > totalPageCount) {
+        setCurrentPage(totalPageCount);
+        return;
+      }
+      setGames(response.data.games);
+    }
+    catch (error) {
+      console.error("Unable to load games:", error);
+    }
+  }, [currentPage, pageSize]);
 
   useEffect(() => {
-    axios.get(url).then(res => setGames(res.data));
-  }, []);
-
-  const addGame = async (gameTitle, gameDescription,
-    gameGenre, gamePlatform, gameStudio,
-    gamePublisher, gameReleaseDate, gamePrice) => {
-    const item = {
-      title: gameTitle,
-      description: gameDescription,
-      genre: gameGenre,
-      platform: gamePlatform,
-      studio: gameStudio,
-      publisher: gamePublisher,
-      releaseDate: gameReleaseDate,
-      price: Number(gamePrice)
+    if (location.pathname === "/") {
+      loadGames();
     }
-    const response = await axios.post(url, item);
-    setGames(currentGames => [
-      ...currentGames,
-      response.data
-    ]);
-  }
+  }, [loadGames, location.pathname]);
 
-  const deleteGame = async (id) => {
-    await axios.delete(`${url}/${id}`);
-    setGames(currentGames =>
-      currentGames.filter(item => item.id !== id));
-  }
+  const handlePageChange = (pageNumber) => {
+    setCurrentPage(pageNumber);
+  };
 
   return (
-    <div className="container mt-3">
-      <div className="card">
-        <div className="card-header">
-          <h1>My Game Wishlist</h1>
-        </div>
+    <Routes>
+      <Route path="/" element={
+        <div className="page-shell">
+          <header className="page-title-container">
+            <h1 className="page-title">My Game Wishlist</h1>
+            <p className="page-subtitle">Build, organize, and explore your personal game collection</p>
+          </header>
 
-        <div className="card-body">
-          <TableGames
-            games={games}
-            deleteGame={deleteGame}
-          />
-          <FormGame addGame={addGame} />
+          <main className="page-content">
+            <section className="hologram-section">
+              <HologramPyramid />
+            </section>
+
+            <section className="content-card">
+              <TableGames games={games} />
+              <Pagination currentPage={currentPage} totalPages={totalPages} pageSize={pageSize} onPageChange={handlePageChange} />
+              <div className="page-actions">
+                <Link to="/add" className="btn btn-primary-custom" >Add Game</Link>
+              </div>
+            </section>
+          </main>
+
+          <Footer />
         </div>
-      </div>
-      <footer className="text-center text-muted py-3 border-top mt-4">
-        <small>
-          © {new Date().getFullYear()} SMIT Studio • GameWish v1.0
-        </small>
-      </footer>
-    </div>
+      }
+      />
+
+      <Route path="/games/:id" element={<GameDetails />} />
+
+      <Route path="/add" element={<AppendGame />} />
+    </Routes>
   );
-}
+};
 
 export default App;

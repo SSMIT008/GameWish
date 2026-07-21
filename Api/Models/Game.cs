@@ -5,7 +5,7 @@ namespace GameWish.Api.Models;
 
 public class Game
 {
-    public Guid Id { get; }
+    public Guid Id { get; private set; }
     public string Title { get; set; } = string.Empty;
     public string Description { get; set; } = string.Empty;
     public GameGenre Genre { get; set; }
@@ -14,6 +14,7 @@ public class Game
     public string Publisher { get; set; } = string.Empty;
     public DateOnly ReleaseDate { get; set; }
     public decimal Price { get; set; }
+    public bool HasImage { get; set; }
 
     public Game()
     {

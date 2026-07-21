@@ -1,5 +1,3 @@
 <Solution>
-  <Folder Name="/Api/">
-    <Project Path="Api/GameWish.Api.csproj" />
-  </Folder>
+  <Project Path="GameWish.Api.csproj" />
 </Solution>

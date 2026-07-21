@@ -1,0 +1,659 @@
+/* ==========================================================
+   1. GOOGLE FONT
+   ========================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&display=swap");
+
+/* ==========================================================
+   2. THEME VARIABLES
+   ========================================================== */
+
+:root {
+  --color-khaki: #f8d794;
+  --color-khaki-light: #fff4d4;
+  --color-earth: #b86830;
+  --color-earth-dark: #925126;
+  --color-noir: #111a19;
+  --color-noir-soft: #1b2927;
+  --color-text-dark: #111a19;
+  --color-text-light: #fff8e8;
+  --color-border: rgba(248, 215, 148, 0.3);
+  --shadow-card: 0 15px 40px rgba(0, 0, 0, 0.35);
+  --border-radius-large: 18px;
+  --border-radius-medium: 10px;
+}
+
+/* ==========================================================
+   3. GLOBAL RESET AND BASE STYLES
+   ========================================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: "Open Sans", Arial, sans-serif;
+  color: var(--color-text-light);
+  background:
+    radial-gradient(circle at top,
+      #253634 0%,
+      var(--color-noir) 55%,
+      #090e0d 100%);
+  background-attachment: fixed;
+}
+
+.App {
+  min-height: 100%;
+  text-align: center;
+}
+
+/* ==========================================================
+   4. PAGE LAYOUT
+   ========================================================== */
+
+.page-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.page-content {
+  width: 100%;
+  max-width: 1500px;
+  flex: 1;
+  margin: 0 auto;
+  padding: clamp(1.25rem, 4vw, 3rem);
+}
+
+.form-page-content {
+  max-width: 1050px;
+}
+
+/* ==========================================================
+   5. PAGE HEADERS AND TYPOGRAPHY
+   ========================================================== */
+
+.page-title-container {
+  width: 100%;
+  padding: clamp(2rem, 6vw, 4.5rem) 1rem clamp(1.5rem, 4vw, 2.5rem);
+  text-align: center;
+  background:
+    linear-gradient(180deg,
+      rgba(17, 26, 25, 0.95),
+      rgba(17, 26, 25, 0.75));
+  border-bottom: 1px solid var(--color-border);
+}
+
+.page-title {
+  margin: 0;
+  color: var(--color-khaki);
+  font-size: clamp(2rem, 6vw, 3.7rem);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.page-subtitle {
+  max-width: 650px;
+  margin: 0.85rem auto 0;
+  color: rgba(255, 248, 232, 0.75);
+  font-size: clamp(0.95rem, 2vw, 1.1rem);
+  line-height: 1.7;
+}
+
+/* ==========================================================
+   6. CONTENT CARDS
+   ========================================================== */
+
+.content-card {
+  width: 100%;
+  padding: clamp(1rem, 3vw, 2.25rem);
+  color: var(--color-text-dark);
+  background: linear-gradient(145deg, var(--color-khaki-light), var(--color-khaki));
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: var(--border-radius-large);
+  box-shadow: var(--shadow-card);
+}
+
+.form-card {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* ==========================================================
+   7. FORMS
+   ========================================================== */
+
+.game-form {
+  width: 100%;
+}
+
+.form-label {
+  color: var(--color-noir);
+  font-weight: 700;
+  text-align: left;
+}
+
+.form-control,
+.form-select {
+  min-height: 48px;
+  color: var(--color-noir);
+  background-color: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(17, 26, 25, 0.28);
+  border-radius: var(--border-radius-medium);
+  box-shadow: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+textarea.form-control {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.form-control:focus,
+.form-select:focus {
+  color: var(--color-noir);
+  background-color: #ffffff;
+  border-color: var(--color-earth);
+  box-shadow: 0 0 0 0.22rem rgba(184, 104, 48, 0.2);
+}
+
+.form-control:disabled {
+  color: rgba(17, 26, 25, 0.7);
+  background-color: rgba(17, 26, 25, 0.1);
+}
+
+.page-actions,
+.form-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+
+/* ==========================================================
+   8. BUTTONS
+   ========================================================== */
+
+.btn-primary-custom,
+.btn-secondary-custom,
+.btn-danger-custom {
+  min-width: 130px;
+  padding: 0.7rem 1.5rem;
+  border-radius: var(--border-radius-medium);
+  font-weight: 700;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-primary-custom {
+  color: var(--color-text-light);
+  background-color: var(--color-earth);
+  border: 1px solid var(--color-earth);
+}
+
+.btn-primary-custom:hover,
+.btn-primary-custom:focus {
+  color: var(--color-text-light);
+  background-color: var(--color-earth-dark);
+  border-color: var(--color-earth-dark);
+  box-shadow: 0 8px 18px rgba(184, 104, 48, 0.35);
+  transform: translateY(-2px);
+}
+
+.btn-secondary-custom {
+  color: var(--color-khaki);
+  background-color: var(--color-noir);
+  border: 1px solid var(--color-noir);
+}
+
+.btn-secondary-custom:hover,
+.btn-secondary-custom:focus {
+  color: var(--color-khaki);
+  background-color: var(--color-noir-soft);
+  border-color: var(--color-noir-soft);
+  transform: translateY(-2px);
+}
+
+.btn-danger-custom {
+  color: var(--color-text-light);
+  background-color: #7f3028;
+  border: 1px solid #7f3028;
+}
+
+.btn-danger-custom:hover,
+.btn-danger-custom:focus {
+  color: #ffffff;
+  background-color: #64221d;
+  border-color: #64221d;
+  transform: translateY(-2px);
+}
+
+/* ==========================================================
+   9. TABLE LAYOUT
+   ========================================================== */
+
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  border-radius: var(--border-radius-medium);
+}
+
+.games-table {
+  width: max-content;
+  min-width: 1450px;
+  table-layout: fixed;
+  margin-bottom: 0;
+  color: var(--color-noir);
+  background-color: rgba(255, 255, 255, 0.36);
+}
+
+.games-table th,
+.games-table td,
+.table th,
+.table td {
+  vertical-align: middle;
+}
+
+.games-table th,
+.games-table td {
+  text-align: center;
+}
+
+.games-table thead th {
+  padding: 1rem 0.7rem;
+  color: var(--color-khaki);
+  background-color: var(--color-noir);
+  border-color: rgba(248, 215, 148, 0.2);
+  font-size: 0.82rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.games-table tbody td {
+  height: 92px;
+  max-height: 92px;
+  padding: 0.75rem 0.7rem;
+  color: var(--color-noir);
+  background-color: rgba(255, 255, 255, 0.58);
+  border-color: rgba(17, 26, 25, 0.12);
+  overflow: hidden;
+}
+
+.games-table tbody tr:hover td {
+  background-color: rgba(184, 104, 48, 0.12);
+}
+
+.table-cell-clamp {
+  display: -webkit-box;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  line-height: 1.4;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* ==========================================================
+   10. TABLE COLUMN WIDTHS
+   ========================================================== */
+
+.col-id {
+  width: 165px;
+  min-width: 165px;
+  max-width: 165px;
+  font-size: 0.78rem;
+}
+
+.col-title {
+  width: 175px;
+  min-width: 175px;
+  max-width: 175px;
+  font-weight: 700;
+}
+
+.col-description {
+  width: 270px;
+  min-width: 270px;
+  max-width: 270px;
+}
+
+.col-genre {
+  width: 135px;
+  min-width: 135px;
+  max-width: 135px;
+}
+
+.col-platform {
+  width: 145px;
+  min-width: 145px;
+  max-width: 145px;
+}
+
+.col-studio {
+  width: 185px;
+  min-width: 185px;
+  max-width: 185px;
+}
+
+.col-publisher {
+  width: 185px;
+  min-width: 185px;
+  max-width: 185px;
+}
+
+.col-release-date {
+  width: 135px;
+  min-width: 135px;
+  max-width: 135px;
+  white-space: nowrap;
+}
+
+.col-price {
+  width: 110px;
+  min-width: 110px;
+  max-width: 110px;
+  white-space: nowrap;
+}
+
+.col-has-image {
+  width: 110px;
+  min-width: 110px;
+  max-width: 110px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.col-actions {
+  width: 120px;
+  min-width: 120px;
+  max-width: 120px;
+  white-space: nowrap;
+}
+
+.games-table .btn-primary-custom {
+  min-width: 84px;
+  padding: 0.5rem 0.9rem;
+  font-size: 0.85rem;
+}
+
+/* ==========================================================
+   11. GAME IMAGES
+   ========================================================== */
+
+.game-details-image-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 2rem;
+  padding: 1rem;
+  background-color: rgba(17, 26, 25, 0.08);
+  border-radius: var(--border-radius-medium);
+}
+
+.game-details-image {
+  display: block;
+  width: 100%;
+  max-width: 700px;
+  height: 450px;
+  object-fit: contain;
+  background-color: var(--color-noir);
+  border: 1px solid rgba(17, 26, 25, 0.2);
+  border-radius: var(--border-radius-medium);
+}
+
+.game-image-preview {
+  display: block;
+  width: 100%;
+  max-width: 600px;
+  height: 350px;
+  margin: 1.5rem auto;
+  object-fit: contain;
+  background-color: var(--color-noir);
+  border: 1px solid rgba(17, 26, 25, 0.2);
+  border-radius: var(--border-radius-medium);
+}
+
+/* ==========================================================
+   12. PAGINATION
+   ========================================================== */
+
+.pagination {
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.pagination .page-link {
+  color: var(--color-noir);
+  background-color: rgba(255, 255, 255, 0.75);
+  border-color: rgba(17, 26, 25, 0.2);
+}
+
+.pagination .page-link:hover {
+  color: var(--color-text-light);
+  background-color: var(--color-earth);
+  border-color: var(--color-earth);
+}
+
+.pagination .page-link:focus,
+.pagination .page-link:active {
+  box-shadow: none;
+  outline: none;
+}
+
+.pagination .page-item.active .page-link {
+  color: var(--color-khaki);
+  background-color: var(--color-noir);
+  border-color: var(--color-noir);
+}
+
+.pagination .page-item.disabled .page-link {
+  color: rgba(17, 26, 25, 0.45);
+  background-color: rgba(255, 255, 255, 0.35);
+}
+
+/* ==========================================================
+   13. ALERTS
+   ========================================================== */
+
+.alert-danger {
+  color: #5b201b;
+  background-color: #f6cbc2;
+  border-color: #c86a59;
+}
+
+.alert-success {
+  color: var(--color-noir);
+  background-color: #cfe3c5;
+  border-color: #7b9d69;
+}
+
+/* ==========================================================
+   14. MODALS
+   ========================================================== */
+
+.modal-dialog {
+  width: calc(100% - 2rem);
+  max-width: 520px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.modal-content {
+  width: 100%;
+  overflow: hidden;
+  color: var(--color-noir);
+  background: linear-gradient(145deg, var(--color-khaki-light), var(--color-khaki));
+  border: 1px solid var(--color-earth);
+  border-radius: var(--border-radius-large);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+}
+
+.modal-header {
+  justify-content: center;
+  border-bottom: 1px solid rgba(17, 26, 25, 0.2);
+}
+
+.modal-title {
+  width: 100%;
+  color: var(--color-noir);
+  font-weight: 700;
+  text-align: center;
+}
+
+.modal-body {
+  max-width: 100%;
+  padding: 2rem;
+  font-size: 1.05rem;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.modal-body strong,
+.game-modal-body strong,
+.modal-game-title {
+  display: block;
+  max-width: 100%;
+  margin-top: 0.75rem;
+  color: var(--color-noir);
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.modal-footer {
+  justify-content: center;
+  gap: 0.75rem;
+  border-top: 1px solid rgba(17, 26, 25, 0.2);
+}
+
+.modal-backdrop.show {
+  opacity: 0.78;
+}
+
+/* ==========================================================
+   15. FOOTER
+   ========================================================== */
+
+.app-footer {
+  width: 100%;
+  margin-top: auto;
+  padding: 1.5rem 1rem;
+  color: rgba(248, 215, 148, 0.8);
+  background-color: rgba(9, 14, 13, 0.9);
+  border-top: 1px solid var(--color-border);
+  text-align: center;
+}
+
+.footer-divider {
+  display: inline-block;
+  margin: 0 0.6rem;
+  color: var(--color-earth);
+}
+
+/* ==========================================================
+   16. RESPONSIVE: TABLET AND SMALL SCREENS
+   ========================================================== */
+
+@media (max-width: 768px) {
+  .page-content {
+    padding: 1rem 0.75rem 2rem;
+  }
+
+  .content-card {
+    padding: 1rem;
+    border-radius: 12px;
+  }
+
+  .page-title-container {
+    padding: 2rem 1rem 1.5rem;
+  }
+
+  .form-actions {
+    flex-direction: column;
+  }
+
+  .form-actions .btn,
+  .page-actions .btn {
+    width: 100%;
+  }
+
+  .game-details-image {
+    height: 320px;
+  }
+
+  .game-image-preview {
+    height: 280px;
+  }
+
+  .modal-dialog {
+    width: calc(100% - 1.5rem);
+    margin: 0.75rem auto;
+  }
+}
+
+/* ==========================================================
+   17. RESPONSIVE: MOBILE
+   ========================================================== */
+
+@media (max-width: 480px) {
+  .game-details-image {
+    height: 250px;
+  }
+
+  .game-image-preview {
+    height: 220px;
+  }
+
+  .page-title {
+    font-size: 2rem;
+  }
+
+  .footer-divider {
+    display: block;
+    height: 0;
+    margin: 0.25rem;
+  }
+}
+
+.hologram-pyramid {
+  position: relative;
+  width: 100%;
+  height: clamp(240px, 36vw, 340px);
+  min-height: 240px;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 68%,
+      rgba(244, 169, 64, 0.12),
+      transparent 32%);
+}
+
+.hologram-pyramid canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+@media (max-width: 480px) {
+  .hologram-pyramid {
+    height: clamp(220px, 65vw, 270px);
+    min-height: 220px;
+  }
+}

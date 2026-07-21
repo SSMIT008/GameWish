@@ -138,9 +138,7 @@ public static class GameValidator
 
     public static IActionResult? ValidateGameId(Guid id)
     {
-        if (id == Guid.Empty)
-            return new BadRequestObjectResult("Game id is required.");
-
+        if (id == Guid.Empty) return new BadRequestObjectResult("Game id is required.");
         return null;
     }
 }
