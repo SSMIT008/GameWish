@@ -1,6 +1,6 @@
 import axios from "axios";
 
-const baseApiUrl = process.env.REACT_APP_API_URL;
+const baseApiUrl = window.config.apiUrl;
 
 export const getGameImageUrl = (game) => {
     if (!game?.hasImage) { return null; }

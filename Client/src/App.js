@@ -9,7 +9,7 @@ import AppendGame from "./layout/FormGame/AppendGame";
 import Footer from "./layout/Footer/Footer";
 import HologramPyramid from "./layout/HologramPyramid/HologramPyramid";
 
-const baseApiUrl = process.env.REACT_APP_API_URL;
+const baseApiUrl = window.config.apiUrl;
 
 const App = () => {
   const [games, setGames] = useState([]);

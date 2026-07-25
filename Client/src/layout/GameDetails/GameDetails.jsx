@@ -5,7 +5,7 @@ import Modal from "react-bootstrap/Modal";
 import Footer from "../Footer/Footer";
 import { getGameImageUrl, uploadGameImage } from "../../helpers/gameImage";
 
-const baseApiUrl = process.env.REACT_APP_API_URL;
+const baseApiUrl = window.config.apiUrl;
 
 const GameDetails = () => {
     const [game, setGame] = useState(null);

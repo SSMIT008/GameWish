@@ -1,0 +1,11 @@
+bin/
+obj/
+.vs/
+.vscode/
+
+Database/*.db
+Database/*.db-shm
+Database/*.db-wal
+
+dockerfile*
+docker-compose*

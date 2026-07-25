@@ -4,7 +4,7 @@ import FormGame from "./FormGame";
 import { uploadGameImage } from "../../helpers/gameImage";
 import Footer from "../Footer/Footer";
 
-const baseApiUrl = process.env.REACT_APP_API_URL;
+const baseApiUrl = window.config.apiUrl;
 
 const AppendGame = () => {
     const navigate = useNavigate();

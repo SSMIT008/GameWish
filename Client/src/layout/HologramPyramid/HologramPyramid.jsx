@@ -33,7 +33,7 @@ const HologramPyramid = () => {
                 opacity: 0.07,
                 side: THREE.DoubleSide,
                 depthWrite: false,
-                blending: THREE.AdditiveBlending
+                blending: THREE.NormalBlending
             });
         const pyramidBody = new THREE.Mesh(pyramidGeometry, pyramidBodyMaterial);
         hologramGroup.add(pyramidBody);
@@ -45,7 +45,7 @@ const HologramPyramid = () => {
                 color: 0xF8B84A,
                 transparent: true,
                 opacity: 1,
-                blending: THREE.AdditiveBlending
+                blending: THREE.NormalBlending
             });
         const pyramidEdges = new THREE.LineSegments(pyramidEdgesGeometry, pyramidEdgesMaterial);
         hologramGroup.add(pyramidEdges);
@@ -90,10 +90,6 @@ const HologramPyramid = () => {
             const floatingOffset = Math.sin(elapsedTime * 1.4) * 0.07;
             pyramidBody.position.y = floatingOffset;
             pyramidEdges.position.y = floatingOffset;
-            /* Pulsing neon glow */
-            const pulse = 0.75 + Math.sin(elapsedTime * 2.5) * 0.2;
-            pyramidEdgesMaterial.opacity = 0.82 + pulse * 0.18;
-            pyramidBodyMaterial.opacity = 0.04 + pulse * 0.04;
             /* Move particles upward */
             const positions = particleGeometry.attributes.position.array;
             for (let index = 0; index < particleCount; index += 1) {

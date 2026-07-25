@@ -1,12 +1,8 @@
-/* ==========================================================
-   1. GOOGLE FONT
-   ========================================================== */
+/* 1. GOOGLE FONT */
 
 @import url("https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&display=swap");
 
-/* ==========================================================
-   2. THEME VARIABLES
-   ========================================================== */
+/* 2. THEME VARIABLES */
 
 :root {
   --color-khaki: #f8d794;
@@ -23,9 +19,7 @@
   --border-radius-medium: 10px;
 }
 
-/* ==========================================================
-   3. GLOBAL RESET AND BASE STYLES
-   ========================================================== */
+/* 3. GLOBAL RESET AND BASE STYLES */
 
 * {
   box-sizing: border-box;
@@ -54,9 +48,7 @@ body {
   text-align: center;
 }
 
-/* ==========================================================
-   4. PAGE LAYOUT
-   ========================================================== */
+/* 4. PAGE LAYOUT */
 
 .page-shell {
   min-height: 100vh;
@@ -76,9 +68,7 @@ body {
   max-width: 1050px;
 }
 
-/* ==========================================================
-   5. PAGE HEADERS AND TYPOGRAPHY
-   ========================================================== */
+/* 5. PAGE HEADERS AND TYPOGRAPHY */
 
 .page-title-container {
   width: 100%;
@@ -107,9 +97,7 @@ body {
   line-height: 1.7;
 }
 
-/* ==========================================================
-   6. CONTENT CARDS
-   ========================================================== */
+/* 6. CONTENT CARDS */
 
 .content-card {
   width: 100%;
@@ -126,9 +114,7 @@ body {
   margin: 0 auto;
 }
 
-/* ==========================================================
-   7. FORMS
-   ========================================================== */
+/* 7. FORMS */
 
 .game-form {
   width: 100%;
@@ -179,10 +165,7 @@ textarea.form-control {
   margin-top: 2rem;
 }
 
-
-/* ==========================================================
-   8. BUTTONS
-   ========================================================== */
+/* 8. BUTTONS */
 
 .btn-primary-custom,
 .btn-secondary-custom,
@@ -237,9 +220,7 @@ textarea.form-control {
   transform: translateY(-2px);
 }
 
-/* ==========================================================
-   9. TABLE LAYOUT
-   ========================================================== */
+/* 9. TABLE LAYOUT */
 
 .table-responsive {
   width: 100%;
@@ -307,9 +288,7 @@ textarea.form-control {
   word-break: break-word;
 }
 
-/* ==========================================================
-   10. TABLE COLUMN WIDTHS
-   ========================================================== */
+/* 10. TABLE COLUMN WIDTHS */
 
 .col-id {
   width: 165px;
@@ -390,9 +369,7 @@ textarea.form-control {
   font-size: 0.85rem;
 }
 
-/* ==========================================================
-   11. GAME IMAGES
-   ========================================================== */
+/* 11. GAME IMAGES */
 
 .game-details-image-container {
   width: 100%;
@@ -428,9 +405,7 @@ textarea.form-control {
   border-radius: var(--border-radius-medium);
 }
 
-/* ==========================================================
-   12. PAGINATION
-   ========================================================== */
+/* 12. PAGINATION */
 
 .pagination {
   flex-wrap: wrap;
@@ -466,9 +441,7 @@ textarea.form-control {
   background-color: rgba(255, 255, 255, 0.35);
 }
 
-/* ==========================================================
-   13. ALERTS
-   ========================================================== */
+/* 13. ALERTS */
 
 .alert-danger {
   color: #5b201b;
@@ -482,9 +455,7 @@ textarea.form-control {
   border-color: #7b9d69;
 }
 
-/* ==========================================================
-   14. MODALS
-   ========================================================== */
+/* 14. MODALS */
 
 .modal-dialog {
   width: calc(100% - 2rem);
@@ -547,9 +518,7 @@ textarea.form-control {
   opacity: 0.78;
 }
 
-/* ==========================================================
-   15. FOOTER
-   ========================================================== */
+/* 15. FOOTER */
 
 .app-footer {
   width: 100%;
@@ -567,9 +536,7 @@ textarea.form-control {
   color: var(--color-earth);
 }
 
-/* ==========================================================
-   16. RESPONSIVE: TABLET AND SMALL SCREENS
-   ========================================================== */
+/* 16. RESPONSIVE: TABLET AND SMALL SCREENS */
 
 @media (max-width: 768px) {
   .page-content {
@@ -608,9 +575,7 @@ textarea.form-control {
   }
 }
 
-/* ==========================================================
-   17. RESPONSIVE: MOBILE
-   ========================================================== */
+/* 17. RESPONSIVE: MOBILE */
 
 @media (max-width: 480px) {
   .game-details-image {
@@ -631,6 +596,8 @@ textarea.form-control {
     margin: 0.25rem;
   }
 }
+
+/* 18. PYRAMID */
 
 .hologram-pyramid {
   position: relative;
